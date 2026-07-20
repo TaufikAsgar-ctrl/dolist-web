@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Do List — Kelola Tugasmu</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2222%22 fill=%22%232563eb%22/><path d=%22M28 52l16 16 28-32%22 stroke=%22white%22 stroke-width=%2210%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/></svg>">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="app">
+
+  <!-- ===================== SIDEBAR ===================== -->
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="brand-icon">✓</span>
+      <span class="brand-text">Do List</span>
+    </div>
+
+    <nav class="nav">
+      <a href="#/dashboard" class="nav-link" data-route="dashboard">
+        <span class="nav-ico">🏠</span> Dashboard
+      </a>
+      <a href="#/tugas" class="nav-link" data-route="tugas">
+        <span class="nav-ico">📋</span> Tugas Saya
+      </a>
+      <a href="#/selesai" class="nav-link" data-route="selesai">
+        <span class="nav-ico">✅</span> Selesai
+      </a>
+      <a href="#/tambah" class="nav-link" data-route="tambah">
+        <span class="nav-ico">➕</span> Tambah Tugas
+      </a>
+      <a href="#/kategori" class="nav-link" data-route="kategori">
+        <span class="nav-ico">🗂️</span> Kategori
+      </a>
+      <a href="#/profil" class="nav-link" data-route="profil">
+        <span class="nav-ico">👤</span> Profil
+      </a>
+      <a href="#" class="nav-link" id="logoutBtn">
+        <span class="nav-ico">🚪</span> Keluar
+      </a>
+    </nav>
+
+    <div class="sidebar-card">
+      <div class="sidebar-card-ico">📝</div>
+      <p>Tetap produktif dan selesaikan tugasmu hari ini!</p>
+    </div>
+  </aside>
+
+  <!-- ===================== MAIN ===================== -->
+  <main class="main">
+    <header class="topbar">
+      <div>
+        <h1 id="pageTitle">Halo, Taufik! 👋</h1>
+        <p id="pageSubtitle" class="muted">Kelola tugasmu dengan terorganisir dan selesaikan tepat waktu.</p>
+      </div>
+      <div class="topbar-right">
+        <button class="bell-btn" aria-label="Notifikasi">
+          🔔<span class="bell-dot" id="notifCount">2</span>
+        </button>
+        <div class="user-chip">
+          <img id="userAvatar" class="avatar" src="" alt="Foto profil">
+          <span id="userName">Taufik Nurjaman</span>
+          <span class="chev">⌄</span>
+        </div>
+      </div>
+    </header>
+
+    <div id="view" class="view"></div>
+  </main>
+</div>
+
+<!-- Confirm delete modal -->
+<div class="modal-overlay" id="confirmModal">
+  <div class="modal">
+    <h3>Hapus tugas ini?</h3>
+    <p class="muted">Tindakan ini tidak dapat dibatalkan.</p>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" id="cancelDelete">Batal</button>
+      <button class="btn btn-danger" id="confirmDelete">Hapus</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script src="js/app.js"></script>
+</body>
+</html>
